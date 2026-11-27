@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#1c3a12" />
+  <title>Zombie Duck Hunter — Free Browser Shooting Game</title>
+  <meta name="description" content="Zombie Duck Hunter is a free browser shooting game: aim your scope, blast ten undead ducks per round with three shotgun shells, and survive the Plague Mother boss." />
+  <meta name="keywords" content="zombie duck hunter, duck hunt game, browser shooting game, free online game, undead ducks, shotgun game, arcade shooter" />
+  <meta name="author" content="Pipy Games" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zombie Duck Hunter" />
+  <meta property="og:title" content="Zombie Duck Hunter — Free Browser Shooting Game" />
+  <meta property="og:description" content="Three shells. Ten undead ducks. One very good dog. Play Zombie Duck Hunter free in your browser." />
+  <meta property="og:image" content="assets/images/logo.png" />
+  <meta property="og:url" content="https://pipygames.com" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zombie Duck Hunter" />
+  <meta name="twitter:description" content="Aim, blast and reload. A cartoon duck-hunting arcade with undead birds." />
+  <meta name="twitter:image" content="assets/images/logo.png" />
+  <link rel="icon" href="assets/images/duck-black-0.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="src/sdk/sdk-styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./lib/three.module.js"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Zombie Duck Hunter",
+    "alternateName": "僵尸鸭猎手",
+    "url": "https://pipygames.com",
+    "image": "assets/images/logo.png",
+    "description": "A cartoon duck-hunting arcade. Ten undead ducks per round, three shotgun shells, and a boss every five rounds.",
+    "genre": ["Arcade", "Shooter", "Casual"],
+    "gamePlatform": "Web browser",
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Pipy Games", "url": "https://pipygames.com" }
+  }
+  </script>
+</head>
+<body>
+  <!-- 图标集（内联 SVG，离线可用） -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.4 5.3a1 1 0 0 1 1.53-.85l8.2 5.5a1.3 1.3 0 0 1 0 2.1l-8.2 5.5a1 1 0 0 1-1.53-.85z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4.2" height="14" rx="2"/><rect x="13.6" y="5" width="4.2" height="14" rx="2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.4h3.3L12 5.3v13.4L7.3 14.6H4z"/><path d="M15.3 8.4a5 5 0 0 1 0 7.2M17.8 5.9a8.6 8.6 0 0 1 0 12.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.4h3.3L12 5.3v13.4L7.3 14.6H4z"/><path d="m15.4 9 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.6" cy="6" r="2.8"/><circle cx="6.4" cy="12" r="2.8"/><circle cx="17.6" cy="18" r="2.8"/><path d="m9 10.7 6.1-3.4M9 13.3l6.1 3.4" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.2 6.2 11.6 11.6M17.8 6.2 6.2 17.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 11 8.5-7 8.5 7v8.4a1.6 1.6 0 0 1-1.6 1.6H5.1a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M9.4 20v-6h5.2v6" fill="none" stroke="#2a1a10" stroke-width="1.8"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3" /><path d="M12 1.6v3.8M12 18.6v3.8M1.6 12h3.8M18.6 12h3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5H5.2c0 3 1.2 5.2 3.9 5.6M16 5h2.8c0 3-1.2 5.2-3.9 5.6M12 13v4m-4 4h8l-1-3.2H9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 4.2 2.3c-.9.6-1.6 1.1-1.6 2.3" fill="none" stroke="#2a1a10" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.2" fill="#2a1a10"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.6 12a7.4 7.4 0 1 0 2.3-5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4.4 4.6v4.6h4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5.4 6.6 6.6L9 18.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <canvas id="game-canvas" aria-label="Zombie Duck Hunter game field"></canvas>
+
+  <!-- ============================ 开屏 / 加载 ============================ -->
+  <div id="splash" class="splash">
+    <div class="splash-sky"></div>
+    <div class="splash-clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+    <main class="splash-card" role="main">
+      <a class="splash-site" href="https://pipygames.com" target="_blank" rel="noopener">
+        <span class="site-dot"></span><span>pipygames.com</span>
+      </a>
+      <div class="splash-brand">
+        <img class="splash-logo" src="assets/images/logo.png" alt="Zombie Duck Hunter" draggable="false" />
+        <p class="splash-tag" data-i18n="brand.tagline">Ten ducks a round. Three shells. No mercy for the undead.</p>
+      </div>
+
+      <div class="boot-panel">
+        <div class="boot-head">
+          <span id="boot-stage" data-i18n="boot.stage.engine">Waking the swamp</span>
+          <span id="boot-pct" class="boot-pct">0%</span>
+        </div>
+        <div class="boot-bar"><i id="boot-fill"></i><span class="boot-bar-glint"></span></div>
+
+        <div class="boot-health">
+          <div class="health-mark" aria-hidden="true">!</div>
+          <div>
+            <b data-i18n="boot.healthTitle">HEALTH ADVISORY / 健康游戏忠告</b>
+            <p data-i18n="boot.healthText">Resist unhealthy or pirated games. Protect your privacy, take a break every 30 minutes, and play in moderation.</p>
+          </div>
+        </div>
+
+        <p id="boot-error" class="boot-error hidden" data-i18n="boot.failedHint">Something jammed. Refresh the page to retry.</p>
+        <button id="boot-play" class="btn btn-play hidden" type="button">
+          <svg class="ico"><use href="#i-play"></use></svg>
+          <span data-i18n="boot.play">Play</span>
+        </button>
+        <p class="boot-note"><span data-i18n="boot.visit">Now hunting at</span> <a href="https://pipygames.com" target="_blank" rel="noopener">pipygames.com</a></p>
+      </div>
+    </main>
+    <p class="splash-foot" data-i18n="footer.health">Healthy gaming: 30-minute breaks · no chat · no loot boxes.</p>
+  </div>
+
+  <!-- ============================ 主界面 ============================ -->
+  <div id="app" class="app hidden">
+    <section id="menu-screen" class="menu-screen hidden">
+      <div class="menu-board">
+        <div class="menu-tools">
+          <button id="menu-sound" class="icon-btn" type="button" aria-label="Sound">
+            <svg class="ico when-on"><use href="#i-sound"></use></svg>
+            <svg class="ico when-off"><use href="#i-mute"></use></svg>
+          </button>
+          <button id="menu-share" class="icon-btn" type="button" aria-label="Share">
+            <svg class="ico"><use href="#i-share"></use></svg>
+          </button>
+        </div>
+
+        <img class="menu-logo" src="assets/images/logo.png" alt="Zombie Duck Hunter" draggable="false" />
+        <p class="menu-tag" data-i18n="brand.tagline">Ten ducks a round. Three shells. No mercy for the undead.</p>
+
+        <div class="menu-stats">
+          <div class="stat-chip">
+            <svg class="ico"><use href="#i-trophy"></use></svg>
+            <span data-i18n="menu.best">Best</span>
+            <b id="menu-best">0</b>
+          </div>
+          <div class="stat-chip">
+            <svg class="ico"><use href="#i-target"></use></svg>
+            <span data-i18n="menu.round">Round</span>
+            <b id="menu-round">1</b>
+          </div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="menu-play" class="btn btn-hunt" type="button">
+            <span class="btn-hunt-glow"></span>
+            <svg class="ico"><use href="#i-play"></use></svg>
+            <span data-i18n="menu.play">Start Hunt</span>
+          </button>
+          <button id="menu-how" class="btn btn-plank" type="button">
+            <svg class="ico"><use href="#i-help"></use></svg>
+            <span data-i18n="menu.how">How to Play</span>
+          </button>
+        </div>
+
+        <p class="menu-hint" data-i18n="menu.hint">WASD or arrow keys to move the scope · Space to fire</p>
+        <p class="menu-foot"><span data-i18n="footer.made">Crafted by Pipy Games</span> · <a href="https://pipygames.com" target="_blank" rel="noopener">pipygames.com</a></p>
+      </div>
+    </section>
+
+    <!-- ============================ HUD ============================ -->
+    <section id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="hud-panel hud-score">
+          <span class="hud-label" data-i18n="hud.score">Score</span>
+          <b id="hud-score">0</b>
+        </div>
+
+        <div class="hud-panel hud-ducks">
+          <span class="hud-label" data-i18n="hud.ducks">Ducks</span>
+          <div class="duck-track" id="duck-track"></div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-panel hud-round">
+            <span class="hud-label" data-i18n="hud.round">Round</span>
+            <b id="hud-round">1</b>
+          </div>
+          <button id="hud-pause" class="icon-btn" type="button" aria-label="Pause">
+            <svg class="ico"><use href="#i-pause"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="boss-bar" class="boss-bar hidden">
+        <div class="boss-name"><span data-i18n="hud.boss">Plague Mother</span><em data-i18n="hud.bossHint">Hit the brain!</em></div>
+        <div class="boss-track"><i id="boss-fill"></i></div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="shell-row" id="shell-row"></div>
+        <button id="shoot-btn" class="shoot-btn" type="button">
+          <svg class="ico"><use href="#i-target"></use></svg>
+          <span data-i18n="hud.fire">Fire</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================ 面板：玩法 ============================ -->
+    <section id="panel-howto" class="modal hidden">
+      <div class="modal-card howto-card">
+        <button class="modal-close" data-close="panel-howto" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button>
+        <h2 data-i18n="howto.title">How to Hunt</h2>
+        <div class="howto-grid">
+          <div class="howto-row">
+            <div class="key-cluster wasd">
+              <span class="key">W</span>
+              <span class="key">A</span><span class="key">S</span><span class="key">D</span>
+            </div>
+            <p data-i18n="howto.move">Move the scope</p>
+          </div>
+          <div class="howto-row">
+            <div class="key-cluster"><span class="key wide">SPACE</span></div>
+            <p data-i18n="howto.shoot">Fire the shotgun</p>
+          </div>
+          <div class="howto-row">
+            <div class="key-cluster"><span class="key wide">MOUSE</span></div>
+            <p data-i18n="howto.mouse">Move to aim, left click to fire</p>
+          </div>
+        </div>
+        <ul class="howto-list">
+          <li><i class="bullet"></i><span data-i18n="howto.ammo">You get 3 shells per wave — do not let them fly away.</span></li>
+          <li><i class="bullet"></i><span data-i18n="howto.pass">Shoot at least 6 ducks to clear the round.</span></li>
+          <li><i class="bullet"></i><span data-i18n="howto.values">Black 500 · Blue 1000 · Red 1500 · Perfect round +1000</span></li>
+          <li><i class="bullet touch"></i><span data-i18n="howto.touch">On touch screens: drag to aim, tap SHOOT to fire.</span></li>
+        </ul>
+        <button class="btn btn-plank" data-close="panel-howto" type="button" data-i18n="howto.gotit">Got it</button>
+      </div>
+    </section>
+
+    <!-- ============================ 面板：暂停 ============================ -->
+    <section id="panel-pause" class="modal hidden">
+      <div class="modal-card pause-card">
+        <h2 data-i18n="pause.title">Paused</h2>
+        <div class="pause-actions">
+          <button id="pause-resume" class="btn btn-hunt" type="button"><svg class="ico"><use href="#i-play"></use></svg><span data-i18n="pause.resume">Resume</span></button>
+          <button id="pause-restart" class="btn btn-plank" type="button"><svg class="ico"><use href="#i-replay"></use></svg><span data-i18n="pause.restart">Restart Round</span></button>
+          <button id="pause-quit" class="btn btn-plank ghost" type="button"><svg class="ico"><use href="#i-home"></use></svg><span data-i18n="pause.quit">Main Menu</span></button>
+        </div>
+        <p class="pause-hint" data-i18n="pause.hint">Press Esc to resume</p>
+      </div>
+    </section>
+
+    <!-- ============================ 面板：结算 ============================ -->
+    <section id="panel-round" class="modal hidden">
+      <div class="modal-card result-card">
+        <div class="result-head">
+          <img class="result-mascot" src="assets/images/dog-hold1.png" alt="" draggable="false" />
+          <div class="result-badge" id="result-badge"></div>
+        </div>
+        <h2 id="result-title">Round Completed</h2>
+        <p class="result-sub" id="result-kills">8 / 10 ducks down</p>
+        <p class="result-bonus hidden" id="result-bonus">Perfect bonus +1000</p>
+        <div class="result-score"><span data-i18n="hud.score">Score</span><b id="result-score">0</b></div>
+        <div class="result-actions">
+          <button id="result-next" class="btn btn-hunt" type="button"><span data-i18n="round.continue">Next Round</span><svg class="ico"><use href="#i-arrow"></use></svg></button>
+          <button id="result-share" class="btn btn-plank" type="button"><svg class="ico"><use href="#i-share"></use></svg><span data-i18n="menu.share">Share</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 面板：结束 ============================ -->
+    <section id="panel-over" class="modal hidden">
+      <div class="modal-card over-card">
+        <img class="over-mascot" src="assets/images/duck-dead.png" alt="" draggable="false" />
+        <h2 data-i18n="gameover.title">Hunt Over</h2>
+        <p class="over-best hidden" id="over-best" data-i18n="gameover.newBest">New Best Score!</p>
+        <div class="result-score large"><span data-i18n="gameover.score">Final Score</span><b id="over-score">0</b></div>
+        <p class="result-sub" id="over-round">Reached Round 3</p>
+        <div class="result-actions">
+          <button id="over-revive" class="btn btn-hunt hidden" type="button"><svg class="ico"><use href="#i-play"></use></svg><span data-i18n="round.continue">Continue</span></button>
+          <button id="over-retry" class="btn btn-plank" type="button"><svg class="ico"><use href="#i-replay"></use></svg><span data-i18n="gameover.retry">Hunt Again</span></button>
+          <button id="over-share" class="btn btn-plank" type="button"><svg class="ico"><use href="#i-share"></use></svg><span data-i18n="menu.share">Share</span></button>
+          <button id="over-menu" class="btn btn-plank ghost" type="button"><svg class="ico"><use href="#i-home"></use></svg><span data-i18n="gameover.menu">Main Menu</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 面板：分享 ============================ -->
+    <section id="panel-share" class="modal hidden">
+      <div class="modal-card share-card">
+        <button class="modal-close" data-close="panel-share" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button>
+        <h2 data-i18n="share.title">Share the Hunt</h2>
+        <label class="field">
+          <span data-i18n="share.nick">Your nickname (optional)</span>
+          <input id="share-nick" type="text" maxlength="16" autocomplete="off" data-i18n-placeholder="share.nickPlaceholder" placeholder="e.g. DuckSlayer99" />
+        </label>
+        <p class="share-preview" id="share-preview"></p>
+        <div class="share-platforms" id="share-platforms"></div>
+        <p class="share-hint" data-i18n="share.igHint">Instagram &amp; TikTok need the image — download the score card, then post it with the copied caption.</p>
+        <div class="share-actions">
+          <button id="share-copy" class="btn btn-plank" type="button"><span data-i18n="share.copy">Copy invite</span></button>
+          <button id="share-card" class="btn btn-plank" type="button"><span data-i18n="share.download">Download score card</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 域名锁 ============================ -->
+
+    <!-- ============================ 广告占位 ============================ -->
+    <div id="ad-overlay" class="ad-overlay hidden">
+      <div class="ad-box"><span id="ad-text" data-i18n="ad.placeholder">Ad break</span><div class="ad-spinner"></div></div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+    <section id="panel-lock" class="modal lock hidden">
+      <div class="modal-card lock-card">
+        <h2 data-i18n="lock.title">Unlicensed Copy</h2>
+        <p id="lock-text">This hunter only works on pipygames.com. Redirecting in 3…</p>
+        <a class="btn btn-hunt" href="https://pipygames.com" data-i18n="lock.go">Go now</a>
+      </div>
+    </section>
+
+  <!-- ============================ 竖屏提示 ============================ -->
+  <div id="rotate-hint" class="rotate-hint">
+    <div class="rotate-phone" aria-hidden="true"><i></i></div>
+    <p class="rotate-msg" data-i18n="rotate.msg">Turn your phone sideways to hunt</p>
+    <p class="rotate-sub" data-i18n="rotate.sub">This game is built for landscape screens</p>
+    <button id="rotate-skip" class="btn btn-plank ghost" type="button" data-i18n="rotate.skip">Play anyway</button>
+  </div>
+
+  <script src="src/sdk/sdk.config.js"></script>
+  <script src="src/sdk/gamesdk.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
